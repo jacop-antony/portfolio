@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jacop Antony L - Java Full-Stack Developer | Portfolio 2025</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --accent-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --dark-bg: #0a0e1a;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #a0a9c0;
+            --text-accent: #667eea;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-primary);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        /* Cosmic Background */
+        .cosmic-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(ellipse at top, #1a1d3a 0%, #0a0e1a 100%);
+        }
+        
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite ease-in-out alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+        
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .orb-1 {
+            width: 300px;
+            height: 300px;
+            background: rgba(102, 126, 234, 0.3);
+            top: 20%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+        
+        .orb-2 {
+            width: 200px;
+            height: 200px;
+            background: rgba(118, 75, 162, 0.4);
+            top: 60%;
+            right: -5%;
+            animation-delay: 2s;
+        }
+        
+        .orb-3 {
+            width: 150px;
+            height: 150px;
+            background: rgba(240, 147, 251, 0.3);
+            bottom: 20%;
+            left: 60%;
+            animation-delay: 4s;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        /* Glassmorphism Navigation */
+        nav {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            backdrop-filter: blur(20px);
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+        }
+        
+        nav:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(-50%) translateY(-2px);
+            box-shadow: 0 12px 40px rgba(102, 126, 234, 0.4);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+        
+        .nav-links a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--text-accent);
+            transform: translateY(-2px);
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Hero Section with 3D Elements */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            perspective: 1000px;
+        }
+        
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-content {
+            animation: slideInLeft 1s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .hero-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #ffffff 0%, #667eea 50%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+            position: relative;
+        }
+        
+        .hero-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 100px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+            animation: expandWidth 1.5s ease-out 0.5s both;
+        }
+        
+        @keyframes expandWidth {
+            from { width: 0; }
+            to { width: 100px; }
+        }
+        
+        .hero-subtitle {
+            font-size: 2rem;
+            color: var(--text-accent);
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            max-width: 500px;
+        }
+        
+        .cta-container {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1.2rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: white;
+            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 45px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-accent);
+            border: 2px solid var(--text-accent);
+            backdrop-filter: blur(10px);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--text-accent);
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        /* 3D Holographic Card */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: slideInRight 1s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        .holographic-card {
+            position: relative;
+            width: 400px;
+            height: 500px;
+            transform-style: preserve-3d;
+            animation: cardFloat 6s ease-in-out infinite;
+        }
+        
+        @keyframes cardFloat {
+            0%, 100% { transform: translateY(0px) rotateY(5deg); }
+            50% { transform: translateY(-20px) rotateY(-5deg); }
+        }
+        
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        .card-face::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: shimmer 3s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .card-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-gradient);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 800;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .card-avatar::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: spin 4s linear infinite;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .card-name {
+            font-size: 1.8rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            color: var(--text-accent);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .card-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .stat-number {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-accent);
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        /* Sections */
+        section {
+            padding: 6rem 0;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, #ffffff 0%, #667eea 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: 2px;
+        }
+        
+        /* About Section */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: var(--text-secondary);
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .skills-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .skill-item {
+            background: rgba(102, 126, 234, 0.1);
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            border-radius: 15px;
+            padding: 1.2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .skill-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .skill-item:hover::before {
+            left: 100%;
+        }
+        
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: rgba(102, 126, 234, 0.2);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .project-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(102, 126, 234, 0.3);
+        }
+        
+        .project-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .project-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .project-description {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .tech-tag {
+            background: rgba(102, 126, 234, 0.2);
+            color: var(--text-accent);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+        
+        .project-links {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .project-link {
+            color: var(--text-accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .project-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -3px;
+            left: 0;
+            background: var(--primary-gradient);
+            transition: width 0.3s ease;
+        }
+        
+        .project-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: var(--primary-gradient);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 3rem 0;
+            width: 45%;
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+            animation-delay: 0.2s;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 55%;
+            animation-delay: 0.4s;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .timeline-content {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            right: -10px;
+            width: 0;
+            height: 0;
+            border-left: 10px solid var(--glass-border);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: -10px;
+            width: 0;
+            height: 0;
+            border-right: 10px solid var(--glass-border);
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -60px;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -60px;
+        }
+        
+        .timeline-date {
+            color: var(--text-accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+        
+        .timeline-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-company {
+            color: var(--text-secondary);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .timeline-description {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+        
+        /* Contact Section */
+        .contact-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 4rem;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .contact-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .contact-description {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.7;
+        }
+        
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+        
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: rgba(102, 126, 234, 0.1);
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .contact-link:hover {
+            background: var(--text-accent);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        /* Resume Download Section */
+        .resume-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 4rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .resume-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+            animation: spin 8s linear infinite;
+        }
+        
+        .resume-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .resume-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+        
+        .resume-description {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+        
+        .resume-btn {
+            background: var(--secondary-gradient);
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            box-shadow: 0 10px 30px rgba(240, 147, 251, 0.4);
+        }
+        
+        .resume-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(240, 147, 251, 0.6);
+        }
+        
+        /* Footer */
+        footer {
+            background: rgba(10, 14, 26, 0.9);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            padding: 3rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+        
+        /* Mobile Responsiveness */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+            
+            .hero-title {
+                font-size: 3rem;
+            }
+            
+            .holographic-card {
+                width: 300px;
+                height: 400px;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                width: calc(100% - 40px);
+                left: 40px !important;
+            }
+            
+            .timeline-dot {
+                left: -30px !important;
+            }
+            
+            .timeline-content::after {
+                display: none;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        /* Scroll Animations */
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .slide-in-left {
+            opacity: 0;
+            transform: translateX(-50px);
+            transition: all 0.6s ease;
+        }
+        
+        .slide-in-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Cosmic Background -->
+    <div class="cosmic-bg">
+        <div class="stars" id="stars"></div>
+        <div class="floating-orb orb-1"></div>
+        <div class="floating-orb orb-2"></div>
+        <div class="floating-orb orb-3"></div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="nav-links">
+            <li class="logo">JA</li>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-container">
+            <div class="hero-content">
+                <h1 class="hero-title">Jacop Antony </h1>
+                <div class="hero-subtitle">Java Full-Stack Developer</div>
+                <p class="hero-description">
+                    Passionate developer crafting innovative solutions with Java, Spring Boot, and cutting-edge technologies. 
+                    Turning complex problems into elegant, scalable applications that make a difference.
+                </p>
+                <div class="cta-container">
+                    <a href="#projects" class="btn btn-primary">
+                        <span>🚀</span> Explore My Work
+                    </a>
+                    <a href="#contact" class="btn btn-secondary">
+                        <span>💬</span> Let's Connect
+                    </a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="holographic-card">
+                    <div class="card-face">
+                        <div class="card-avatar">JA</div>
+                        <div class="card-name">Jacop Antony L</div>
+                        <div class="card-title">Full-Stack Developer</div>
+                        <div class="card-stats">
+                            <div class="stat-item">
+                                <span class="stat-number">7.6</span>
+                                <span class="stat-label">CGPA</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">3</span>
+                                <span class="stat-label">Internships</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">5+</span>
+                                <span class="stat-label">Projects</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-number">2023</span>
+                                <span class="stat-label">Oracle Certified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title fade-in-up">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text slide-in-left">
+                   <p>🎓 Completed my Bachelor’s in Computer Science Engineering at Indra Ganesan College of Engineering with a strong 7.6 CGPA, I am passionate about building software that delivers real-world impact.</p> 
+                   <p>💻 Skilled across the full development spectrum — from crafting intuitive, responsive frontends with HTML5, CSS3, and JavaScript to engineering robust backends using Java, Spring Boot, and Hibernate — I thrive on solving complex problems with clean and scalable solutions.</p> 
+                   <p>🌟 Winner of the Project Competition at the 6th International Conference and Oracle Cloud Certified Foundations Associate, I bring a strong mix of academic achievements and practical experience through internships at reputed tech companies.</p> <p>🚀 Currently enhancing my expertise in cloud technologies and microservices architecture, while contributing to open-source communities and creating innovative projects that make a meaningful difference.</p>
+                </div>
+                <div class="skills-container fade-in-up">
+                    <h3 style="color: var(--text-primary); margin-bottom: 1.5rem; font-size: 1.5rem; font-weight: 700;">Technical Arsenal</h3>
+                    <div class="skills-grid">
+                        <div class="skill-item">☕ Java</div>
+                        <div class="skill-item">🍃 Spring Boot</div>
+                        <div class="skill-item">🗄️ Hibernate</div>
+                        <div class="skill-item">⚡ JavaScript</div>
+                        <div class="skill-item">⚛️ React</div>
+                        <div class="skill-item">🅰️ Angular</div>
+                        <div class="skill-item">🐘 MySQL</div>
+                        <div class="skill-item">🌐 HTML5/CSS3</div>
+                        <div class="skill-item">🔧 Git</div>
+                        <div class="skill-item">☁️ Oracle Cloud</div>
+                        <div class="skill-item">📱 Android Studio</div>
+                        <div class="skill-item">🐍 Python</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resume Download Section -->
+    <section class="resume-section fade-in-up">
+        <div class="container">
+            <div class="resume-content">
+                <h3 class="resume-title">📄 Download My Resume</h3>
+                <p class="resume-description">
+                    Get a detailed overview of my experience, skills, and achievements. 
+                    Perfect for HR professionals and hiring managers.
+                </p>
+                <a href="data:text/plain;charset=utf-8,JACOP ANTONY L%0A%0AEmail: jacopantony65@gmail.com%0ALinkedIn: www.linkedin.com/in/jacop-antony-l-a64ba5317%0AGitHub: https://github.com/jacop-antony%0AMobile: +91-6369265268%0A%0AOBJECTIVE%0AI'm a passionate Java Full-Stack Developer skilled in Java, Advanced Java, JavaScript, HTML/CSS, Hibernate, Spring, and SQL. With strong practical experience, I have built responsive web and mobile applications — including restaurant UIs, e-commerce APIs, and AI-powered prototypes%0A%0ASKILLS%0A- Java, Advance Java, SQL%0A- Data Structures and Algorithms%0A- JSP, J2EE, Hibernate, JDBC, Spring, git%0A- JavaScript, HTML, CSS%0A%0AACADEMIC QUALIFICATIONS%0A- Bachelor of Engineering (Computer Science and Engineering) | Indra Ganesan College of Engineering Thiruchirappalli, Tamil Nadu | October 2021 – May 2025 | 7.6 CGPA%0A- Higher Secondary Education: St.Joseph's College Hr. Sec.School | June 2020 - May 2021 | 80%%0A%0APROJECTS%0A1. Food Delivery Website | HTML, CSS, Java, SQL%0A   Tech Stack: HTML, CSS, JavaScript, Java, JSP, JDBC, SQL%0A   Description: Developed a dynamic full-stack food ordering web application. Key features included secure user login/registration, a responsive UI, shopping cart, and order tracking.%0A%0A2. Blinder Identifier with Shopping Assistant Using AI%0A   Role: Machine Learning, Python, MySQL, PyCharm%0A   Description: Created an AI-based assistant to help visually impaired individuals shop independently using voice commands and object detection.%0A%0AINTERNSHIP%0A1. Java Full-Stack Developer Intern – Tap Academy, Bengaluru | Feb 2025 – July 2025%0A2. Front-End Developer (Angular) – ICT Academy, Tiruchirappalli | Aug 2024 – Oct 2024%0A3. Mobile App Developer Intern (Android Studio) – Equadriga Software Pvt. Ltd., Tiruchirappalli | Jan 2024 – Mar 2024%0A%0AACHIEVEMENTS%0A- Oracle Cloud Certified Foundations Associate – 2023%0A- Winner – Project Competition at 6th International Conference%0A- Completed IBM AI + Sustainability Program (1M1B Initiative)%0A- Earned certifications in web development and programming languages" download="Jacop_Antony_L_Resume.txt" class="resume-btn">
+                    <span>📥</span> Download Resume
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Featured Projects</h2>
+            <div class="projects-grid">
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">🍕</div>
+                    <h3 class="project-title">Dynamic Food Delivery Platform</h3>
+                    <p class="project-description">
+                        A comprehensive full-stack web application revolutionizing food ordering with real-time tracking, 
+                        secure payment integration, and intelligent recommendation system. Features responsive design, 
+                        advanced user authentication, and seamless shopping cart experience.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">JSP</span>
+                        <span class="tech-tag">JDBC</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">HTML5/CSS3</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Bootstrap</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">Live Demo →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">🤖</div>
+                    <h3 class="project-title">AI-Powered Shopping Assistant</h3>
+                    <p class="project-description">
+                        Groundbreaking AI solution empowering visually impaired individuals with independent shopping capabilities. 
+                        Utilizes advanced machine learning algorithms including ANN, RCNN, and HMM for real-time object recognition, 
+                        voice-controlled navigation, and intelligent product identification.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Machine Learning</span>
+                        <span class="tech-tag">TensorFlow</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">MySQL</span>
+                        <span class="tech-tag">PyCharm</span>
+                        <span class="tech-tag">Speech Recognition</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">Research Paper →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">🛍️</div>
+                    <h3 class="project-title">Enterprise E-Commerce API</h3>
+                    <p class="project-description">
+                        Scalable RESTful API backend powering modern e-commerce platforms with microservices architecture. 
+                        Features JWT authentication, role-based access control, payment gateway integration, 
+                        inventory management, and comprehensive order processing system.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Spring Boot</span>
+                        <span class="tech-tag">Spring Security</span>
+                        <span class="tech-tag">JPA/Hibernate</span>
+                        <span class="tech-tag">PostgreSQL</span>
+                        <span class="tech-tag">JWT</span>
+                        <span class="tech-tag">Swagger</span>
+                        <span class="tech-tag">Docker</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">API Documentation →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">📱</div>
+                    <h3 class="project-title">Mobile Restaurant App</h3>
+                    <p class="project-description">
+                        Native Android application for restaurant management with intuitive user interface, 
+                        real-time order tracking, push notifications, and integrated payment system. 
+                        Optimized for performance with offline capabilities and seamless user experience.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Android Studio</span>
+                        <span class="tech-tag">Java</span>
+                        <span class="tech-tag">SQLite</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Material Design</span>
+                        <span class="tech-tag">Retrofit</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">Download APK →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">🌐</div>
+                    <h3 class="project-title">Angular Portfolio Dashboard</h3>
+                    <p class="project-description">
+                        Modern, responsive dashboard built with Angular featuring dynamic data visualization, 
+                        real-time analytics, and interactive components. Showcases advanced frontend skills 
+                        with TypeScript, RxJS, and state management using NgRx.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Angular</span>
+                        <span class="tech-tag">TypeScript</span>
+                        <span class="tech-tag">RxJS</span>
+                        <span class="tech-tag">NgRx</span>
+                        <span class="tech-tag">Chart.js</span>
+                        <span class="tech-tag">Angular Material</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">Live Preview →</a>
+                    </div>
+                </div>
+
+                <div class="project-card fade-in-up">
+                    <div class="project-icon">☁️</div>
+                    <h3 class="project-title">Cloud-Native Microservices</h3>
+                    <p class="project-description">
+                        Distributed system built with microservices architecture leveraging Oracle Cloud Infrastructure. 
+                        Features service discovery, load balancing, circuit breakers, and comprehensive monitoring 
+                        with containerized deployment using Docker and Kubernetes.
+                    </p>
+                    <div class="tech-stack">
+                        <span class="tech-tag">Spring Cloud</span>
+                        <span class="tech-tag">Oracle Cloud</span>
+                        <span class="tech-tag">Docker</span>
+                        <span class="tech-tag">Kubernetes</span>
+                        <span class="tech-tag">Eureka</span>
+                        <span class="tech-tag">API Gateway</span>
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/jacop-antony" class="project-link">View Code →</a>
+                        <a href="#" class="project-link">Architecture Diagram →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Professional Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Feb 2025 – July 2025</div>
+                        <h3 class="timeline-title">Java Full-Stack Developer Intern</h3>
+                        <div class="timeline-company">🚀 Tap Academy, Bengaluru</div>
+                        <p class="timeline-description">
+                            Developing enterprise-level applications using Spring Boot ecosystem. Working on microservices architecture, 
+                            RESTful API design, and database optimization. Collaborating with cross-functional teams to deliver 
+                            scalable solutions and implementing best practices for clean, maintainable code.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Aug 2024 – Oct 2024</div>
+                        <h3 class="timeline-title">Front-End Developer (Angular)</h3>
+                        <div class="timeline-company">🎓 ICT Academy, Tiruchirappalli</div>
+                        <p class="timeline-description">
+                            Built responsive, dynamic web applications using Angular framework with TypeScript. 
+                            Implemented modern UI/UX designs, integrated REST APIs, and optimized application performance. 
+                            Gained expertise in component-based architecture and state management patterns.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Jan 2024 – Mar 2024</div>
+                        <h3 class="timeline-title">Mobile App Developer Intern</h3>
+                        <div class="timeline-company">📱 Equadriga Software Pvt. Ltd., Tiruchirappalli</div>
+                        <p class="timeline-description">
+                            Developed native Android applications using Android Studio and Java. Designed intuitive user interfaces 
+                            following Material Design guidelines, implemented local data storage with SQLite, and integrated 
+                            third-party APIs for enhanced functionality and user experience.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-date">Oct 2021 – May 2025</div>
+                        <h3 class="timeline-title">Bachelor of Engineering - CSE</h3>
+                        <div class="timeline-company">🏫 Indra Ganesan College of Engineering</div>
+                        <p class="timeline-description">
+                            Pursuing Computer Science Engineering with 7.6 CGPA. Specialized in software development, 
+                            data structures, algorithms, and database systems. Active participant in coding competitions 
+                            and technical workshops, with consistent academic excellence throughout the program.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title fade-in-up">Let's Build Something Amazing Together</h2>
+            <div class="contact-container fade-in-up">
+                <h3 class="contact-title">Ready to Connect?</h3>
+                <p class="contact-description">
+                    I'm always excited to discuss new opportunities, innovative projects, and potential collaborations. 
+                    Whether you're looking for a passionate developer to join your team or want to explore a project idea, 
+                    let's start a conversation that could lead to something extraordinary!
+                </p>
+                <div class="contact-links">
+                    <a href="mailto:jacopantony65@gmail.com" class="contact-link">
+                        <span>📧</span> jacopantony65@gmail.com
+                    </a>
+                    <a href="https://linkedin.com/in/jacop-antony-l-a64ba5317" class="contact-link" target="_blank">
+                        <span>💼</span> LinkedIn Profile
+                    </a>
+                    <a href="https://github.com/jacop-antony" class="contact-link" target="_blank">
+                        <span>💻</span> GitHub Repository
+                    </a>
+                    <a href="tel:+916369265268" class="contact-link">
+                        <span>📱</span> +91-6369265268
+                    </a>
+                </div>
+                <div style="margin-top: 2rem;">
+                    <a href="mailto:jacopantony65@gmail.com" class="btn btn-primary">
+                        <span>🚀</span> Start a Conversation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Jacop Antony L. Crafted with ❤️ and lots of ☕</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">
+                Designed for impact, built for the future. Let's code the change we want to see! 🌟
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Create stars dynamically
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const numStars = 100;
+            
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.fade-in-up, .slide-in-left').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Typing effect for hero subtitle
+        function typeWriter(element, text, speed = 100) {
+            let index = 0;
+            element.textContent = '';
+            
+            function type() {
+                if (index < text.length) {
+                    element.textContent += text.charAt(index);
+                    index++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        // Particle animation for project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-10px) scale(1.02) rotateY(5deg)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1) rotateY(0deg)';
+            });
+        });
+
+        // Enhanced skill items interaction
+        document.querySelectorAll('.skill-item').forEach(skill => {
+            skill.addEventListener('mouseenter', () => {
+                skill.style.transform = 'translateY(-5px) scale(1.05) rotateZ(2deg)';
+                skill.style.background = 'rgba(102, 126, 234, 0.3)';
+            });
+            
+            skill.addEventListener('mouseleave', () => {
+                skill.style.transform = 'translateY(0) scale(1) rotateZ(0deg)';
+                skill.style.background = 'rgba(102, 126, 234, 0.1)';
+            });
+        });
+
+        // Dynamic cursor effect
+        document.addEventListener('mousemove', (e) => {
+            const cursor = document.querySelector('.cursor');
+            if (!cursor) {
+                const newCursor = document.createElement('div');
+                newCursor.className = 'cursor';
+                newCursor.style.cssText = `
+                    position: fixed;
+                    width: 20px;
+                    height: 20px;
+                    background: radial-gradient(circle, rgba(102, 126, 234, 0.8), transparent);
+                    border-radius: 50%;
+                    pointer-events: none;
+                    z-index: 9999;
+                    mix-blend-mode: screen;
+                    transition: transform 0.1s ease;
+                `;
+                document.body.appendChild(newCursor);
+            }
+            
+            const cursorElement = document.querySelector('.cursor');
+            cursorElement.style.left = e.clientX - 10 + 'px';
+            cursorElement.style.top = e.clientY - 10 + 'px';
+        });
+
+        // Add parallax effect to floating orbs
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const rate = scrolled * -0.3;
+            
+            document.querySelector('.orb-1').style.transform = `translateY(${rate}px) rotate(${scrolled * 0.1}deg)`;
+            document.querySelector('.orb-2').style.transform = `translateY(${rate * 0.7}px) rotate(${scrolled * -0.1}deg)`;
+            document.querySelector('.orb-3').style.transform = `translateY(${rate * 1.2}px) rotate(${scrolled * 0.05}deg)`;
+        });
+
+        // Initialize everything
+        window.addEventListener('load', () => {
+            createStars();
+            
+            // Start typing effect after a short delay
+            setTimeout(() => {
+                const subtitle = document.querySelector('.hero-subtitle');
+                typeWriter(subtitle, 'Java Full-Stack Developer', 150);
+            }, 1000);
+            
+            // Trigger initial animations
+            document.querySelectorAll('.fade-in-up, .slide-in-left').forEach(el => {
+                if (el.getBoundingClientRect().top < window.innerHeight) {
+                    el.classList.add('visible');
+                }
+            });
+        });
+
+        // Add hover effects to buttons
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', () => {
+                btn.style.transform = 'translateY(-3px) scale(1.05)';
+            });
+            
+            btn.addEventListener('mouseleave', () => {
+                btn.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Interactive timeline dots
+        document.querySelectorAll('.timeline-dot').forEach(dot => {
+            dot.addEventListener('mouseenter', () => {
+                dot.style.transform = 'scale(1.5)';
+                dot.style.boxShadow = '0 0 20px rgba(102, 126, 234, 0.8)';
+            });
+            
+            dot.addEventListener('mouseleave', () => {
+                dot.style.transform = 'scale(1)';
+                dot.style.boxShadow = '0 0 0 4px rgba(102, 126, 234, 0.2)';
+            });
+        });
+    </script>
+</body>
+</html>
+        
